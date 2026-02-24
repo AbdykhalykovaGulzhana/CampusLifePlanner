@@ -33,6 +33,8 @@ public class Task4 {
 
         AssignmentTask[] tasks = {task1, task2, task3, task4};
 
+        int totalRemaining = 0;
+
         for (AssignmentTask task : tasks) {
 
             if (task.isUrgent()) {
@@ -40,6 +42,31 @@ public class Task4 {
             } else {
                 System.out.println(task);
             }
+
+            if (!task.isCompleted()) {
+                totalRemaining += task.getEstimatedHours();
+            }
         }
+        System.out.println("Total remaining hours: " + totalRemaining);
+
+        double oopHours = 0;
+        double englishHours = 0;
+        double discreteMathHours = 0;
+
+        StudySession[] sessions = {session1, session2, session3};
+        for (StudySession session : sessions) {
+            if (session.getCourse().getName().equals("OOP")) {
+                oopHours += session.hours();
+            }
+            if (session.getCourse().getName().equals("English")) {
+                englishHours += session.hours();
+            }
+            if (session.getCourse().getName().equals("Discrete Math")) {
+                discreteMathHours += session.hours();
+            }
+        }
+        System.out.println("OOP total study hours: " + oopHours);
+        System.out.println("English total study hours: " + englishHours);
+        System.out.println("Discrete Math total study hours: " + discreteMathHours);
     }
 }
