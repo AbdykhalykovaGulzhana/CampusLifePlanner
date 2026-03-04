@@ -15,14 +15,13 @@ public class CampusLifePlanner {
         items.add(new ExamPreparation("Midterm", oop, 3, 3));
         items.add(new ClubEvent("Cyber security", "Hackers", 2, 5));
 
+        items.get(0).markCompleted();
         System.out.println("Plan items: ");
 
         for (PlanItem item : items) {
             item.display();
             System.out.println("Urgency: " + item.isUrgent()) ;
         }
-
-        items.get(0).markCompleted();
 
         int leftHours = 0;
 
