@@ -1,53 +1,13 @@
-public class AssignmentTask {
-    private String title;
+public class AssignmentTask extends PlanItem{
     private Course course;
-    private int estimatedHours;
-    private int daysUntilDue;
-    private boolean completed;
 
     public AssignmentTask (String title, Course course, int estimatedHours, int daysUntilDue) {
-        this.title = title;
+        super(title, daysUntilDue, estimatedHours);
         this.course = course;
-        this.estimatedHours = estimatedHours;
-        this.daysUntilDue = daysUntilDue;
-        this.completed = false;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public Course getCourse() {
-        return course;
-    }
-
-    public int getEstimatedHours() {
-        return estimatedHours;
-    }
-
-    public int getDaysUntilDue() {
-        return daysUntilDue;
-    }
-
-    public boolean isCompleted() {
-        return completed;
-    }
-
-    public void markCompleted() {
-        completed = true;
-    }
-
-    public boolean isUrgent() {
-        if (daysUntilDue <= 2 && !completed) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-
-    public String toString() {
-        return "AssignmentTask{title='" + title + "', course='" + course.getName() + "', estimatedHours='" + estimatedHours + "', daysUntilDue='" + daysUntilDue + "', completed=" + completed + "}";
-
+    @Override
+    public void display() {
+        System.out.println("Item: " + title + "\n" + "Course: " + course + "\n" + "Days left: " + daysUntilDue + "\n" + "Hours: " + estimatedHours + "\n" + "Completed: " + completed);
     }
 }
